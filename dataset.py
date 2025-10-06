@@ -13,8 +13,10 @@ class LeastSquaresDataset:
     ):
         if W is None or b is None:
             assert in_dim is not None and out_dim is not None
-            W = np.random.normal(0,1,size = (out_dim, in_dim))
-            b = np.random.normal(0,1,size = out_dim)
+            if W is None:   
+                W = np.random.normal(0,1,size = (out_dim, in_dim))
+            if b is None:
+                b = np.random.normal(0,1,size = out_dim)
         else:
             out_dim, in_dim = W.shape
             assert b.shape[0] == out_dim
